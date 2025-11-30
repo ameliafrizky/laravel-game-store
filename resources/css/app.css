@@ -1,0 +1,495 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Lavender Pink Theme */
+:root {
+    --lavender: #e6e6fa;
+    --light-pink: #f8d7e6;
+    --soft-pink: #ffeff7;
+    --dark-pink: #d8a7b1;
+    --white: #ffffff;
+}
+
+/* Custom Background */
+.bg-lavender {
+    background-color: var(--lavender);
+}
+
+.bg-light-pink {
+    background-color: var(--light-pink);
+}
+
+.bg-soft-pink {
+    background-color: var(--soft-pink);
+}
+
+/* Custom Text Colors */
+.text-dark-pink {
+    color: var(--dark-pink);
+}
+
+/* Custom Buttons */
+.btn-primary {
+    @apply bg-pink-500 hover:bg-pink-600 text-white font-semibold py-3 px-6 rounded-xl transition duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl;
+}
+
+.btn-secondary {
+    @apply bg-purple-500 hover:bg-purple-600 text-white font-semibold py-3 px-6 rounded-xl transition duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl;
+}
+
+.btn-success {
+    @apply bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-xl transition duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl;
+}
+
+.btn-danger {
+    @apply bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-6 rounded-xl transition duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl;
+}
+
+/* Small Action Buttons */
+.btn-view {
+    @apply bg-blue-500 hover:bg-blue-600 text-white p-3 rounded-lg transition duration-300 transform hover:scale-110 shadow-md hover:shadow-lg;
+}
+
+.btn-edit {
+    @apply bg-yellow-500 hover:bg-yellow-600 text-white p-3 rounded-lg transition duration-300 transform hover:scale-110 shadow-md hover:shadow-lg;
+}
+
+.btn-delete {
+    @apply bg-red-500 hover:bg-red-600 text-white p-3 rounded-lg transition duration-300 transform hover:scale-110 shadow-md hover:shadow-lg;
+}
+
+/* Custom Cards */
+.game-card {
+    @apply bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-500 transform hover:-translate-y-3 border border-pink-200;
+}
+
+.admin-card {
+    @apply bg-white rounded-2xl shadow-lg border border-purple-200 hover:shadow-xl transition duration-300 transform hover:-translate-y-1;
+}
+
+/* Navigation Styling */
+.nav-gradient {
+    background: linear-gradient(135deg, #e6e6fa 0%, #f8d7e6 100%);
+    box-shadow: 0 4px 6px -1px rgba(236, 72, 153, 0.1), 0 2px 4px -1px rgba(236, 72, 153, 0.06);
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #f8d7e6 0%, #e6e6fa 50%, #ffffff 100%);
+    @apply rounded-3xl shadow-2xl;
+}
+
+/* Price Tag */
+.price-tag {
+    @apply bg-gradient-to-r from-pink-500 to-purple-500 text-white font-bold py-2 px-4 rounded-full shadow-lg;
+}
+
+/* Status Badges */
+.status-active {
+    @apply bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-semibold inline-flex items-center shadow-sm;
+}
+
+.status-inactive {
+    @apply bg-red-100 text-red-800 px-4 py-2 rounded-full text-sm font-semibold inline-flex items-center shadow-sm;
+}
+
+/* Form Styling */
+.form-input {
+    @apply w-full px-4 py-3 border-2 border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:border-transparent transition duration-300 bg-white shadow-sm;
+}
+
+.form-label {
+    @apply block text-gray-700 text-sm font-bold mb-3 text-pink-800;
+}
+
+.form-container {
+    @apply bg-white rounded-2xl shadow-2xl p-8 border border-pink-200;
+}
+
+.form-section {
+    @apply mb-8 p-6 bg-gradient-to-r from-pink-50 to-purple-50 rounded-2xl border border-pink-200;
+}
+
+/* Table Styling */
+.table-row:hover {
+    @apply bg-pink-50 transition duration-200;
+}
+
+.table-header-gradient {
+    background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+}
+
+/* Stats Cards */
+.stats-card {
+    @apply bg-white rounded-2xl p-6 shadow-xl border text-center hover:shadow-2xl transition duration-300 transform hover:-translate-y-1;
+}
+
+.stats-card-pink {
+    @apply stats-card border-pink-300;
+}
+
+.stats-card-green {
+    @apply stats-card border-green-300;
+}
+
+.stats-card-purple {
+    @apply stats-card border-purple-300;
+}
+
+.stats-card-blue {
+    @apply stats-card border-blue-300;
+}
+
+/* Success/Error Messages */
+.alert-success {
+    @apply bg-gradient-to-r from-green-100 to-green-50 border border-green-300 text-green-800 px-6 py-4 rounded-2xl mb-6 shadow-lg;
+}
+
+.alert-error {
+    @apply bg-gradient-to-r from-red-100 to-red-50 border border-red-300 text-red-800 px-6 py-4 rounded-2xl mb-6 shadow-lg;
+}
+
+.alert-warning {
+    @apply bg-gradient-to-r from-yellow-100 to-yellow-50 border border-yellow-300 text-yellow-800 px-6 py-4 rounded-2xl mb-6 shadow-lg;
+}
+
+/* Game Detail Page */
+.game-detail-card {
+    @apply bg-white rounded-3xl shadow-2xl overflow-hidden border-2 border-pink-200;
+}
+
+.game-info-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-8 p-8;
+}
+
+.game-info-item {
+    @apply bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl p-6 border border-pink-200 shadow-lg;
+}
+
+/* Navigation Enhancements */
+.nav-link-custom {
+    @apply text-gray-800 hover:text-pink-600 font-semibold transition duration-300 px-4 py-2 rounded-lg hover:bg-white hover:bg-opacity-50;
+}
+
+.nav-link-active {
+    @apply text-pink-600 bg-white bg-opacity-80 shadow-sm;
+}
+
+/* Loading Animations */
+.loading-spinner {
+    @apply animate-spin rounded-full h-8 w-8 border-b-2 border-pink-500;
+}
+
+.pulse-animation {
+    @apply animate-pulse bg-pink-200 rounded;
+}
+
+/* Hover Effects */
+.hover-lift {
+    @apply transition duration-300 transform hover:-translate-y-2 hover:shadow-xl;
+}
+
+.hover-glow {
+    @apply transition duration-300 hover:shadow-2xl hover:shadow-pink-300;
+}
+
+/* Badges and Tags */
+.badge-new {
+    @apply bg-gradient-to-r from-green-400 to-blue-400 text-white text-xs font-bold px-3 py-2 rounded-full shadow-lg;
+}
+
+.badge-popular {
+    @apply bg-gradient-to-r from-pink-400 to-red-400 text-white text-xs font-bold px-3 py-2 rounded-full shadow-lg;
+}
+
+.badge-sale {
+    @apply bg-gradient-to-r from-yellow-400 to-orange-400 text-white text-xs font-bold px-3 py-2 rounded-full shadow-lg;
+}
+
+.badge-featured {
+    @apply bg-gradient-to-r from-purple-400 to-pink-400 text-white text-xs font-bold px-3 py-2 rounded-full shadow-lg;
+}
+
+/* Custom Shadows */
+.shadow-soft {
+    box-shadow: 0 4px 6px -1px rgba(236, 72, 153, 0.1), 0 2px 4px -1px rgba(236, 72, 153, 0.06);
+}
+
+.shadow-medium {
+    box-shadow: 0 10px 15px -3px rgba(236, 72, 153, 0.1), 0 4px 6px -2px rgba(236, 72, 153, 0.05);
+}
+
+.shadow-strong {
+    box-shadow: 0 20px 25px -5px rgba(236, 72, 153, 0.1), 0 10px 10px -5px rgba(236, 72, 153, 0.04);
+}
+
+/* Gradient Text */
+.gradient-text {
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    @apply font-bold;
+}
+
+.gradient-text-secondary {
+    background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    @apply font-bold;
+}
+
+/* Custom Borders */
+.border-glow {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #ec4899, #8b5cf6) border-box;
+    @apply rounded-2xl;
+}
+
+/* Empty States */
+.empty-state {
+    @apply text-center py-20 bg-gradient-to-br from-white to-pink-50 rounded-3xl shadow-2xl border-2 border-pink-200;
+}
+
+.empty-state-icon {
+    @apply text-7xl mb-6;
+}
+
+.empty-state-title {
+    @apply text-3xl font-bold text-gray-800 mb-4 gradient-text;
+}
+
+.empty-state-description {
+    @apply text-gray-600 text-lg mb-8 max-w-md mx-auto leading-relaxed;
+}
+
+.empty-state-cta {
+    @apply btn-primary text-lg py-4 px-8;
+}
+
+/* Image Styling - UKURAN DIKECILKAN */
+.image-frame {
+    @apply rounded-2xl shadow-2xl border-4 border-white;
+}
+
+.image-frame-glow {
+    @apply image-frame shadow-2xl shadow-pink-300;
+}
+
+/* GAME IMAGE SIZES - DIKECILKAN */
+.game-image-small {
+    @apply w-full h-40 object-cover; /* dari h-56 jadi h-40 */
+}
+
+.game-image-medium {
+    @apply w-full h-48 object-cover;
+}
+
+.game-image-large {
+    @apply w-full h-56 object-cover;
+}
+
+.game-detail-image {
+    @apply w-full h-72 object-cover; /* dari h-96 jadi h-72 */
+}
+
+.admin-game-image {
+    @apply w-12 h-12 object-cover rounded-lg shadow-sm border border-pink-200; /* dari w-16 h-16 jadi w-12 h-12 */
+}
+
+/* Responsive Improvements */
+@media (max-width: 768px) {
+    .mobile-stack {
+        @apply flex flex-col space-y-4;
+    }
+    
+    .mobile-center {
+        @apply text-center;
+    }
+    
+    .mobile-padding {
+        @apply px-4;
+    }
+    
+    .mobile-card {
+        @apply rounded-xl p-4;
+    }
+    
+    /* Gambar lebih kecil di mobile */
+    .game-image-small {
+        @apply h-32;
+    }
+    
+    .game-detail-image {
+        @apply h-56;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.slide-in {
+    animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+    from { 
+        transform: translateX(-100%); 
+        opacity: 0;
+    }
+    to { 
+        transform: translateX(0); 
+        opacity: 1;
+    }
+}
+
+.bounce-in {
+    animation: bounceIn 0.8s ease-out;
+}
+
+@keyframes bounceIn {
+    0% { 
+        transform: scale(0.3); 
+        opacity: 0;
+    }
+    50% { 
+        transform: scale(1.05); 
+        opacity: 0.8;
+    }
+    100% { 
+        transform: scale(1); 
+        opacity: 1;
+    }
+}
+
+/* Focus States */
+.focus-pink:focus {
+    @apply ring-4 ring-pink-400 ring-opacity-30 border-pink-400 outline-none;
+}
+
+.focus-purple:focus {
+    @apply ring-4 ring-purple-400 ring-opacity-30 border-purple-400 outline-none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: linear-gradient(180deg, #f8d7e6, #e6e6fa);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #db2777, #7c3aed);
+}
+
+/* Selection Color */
+::selection {
+    @apply bg-pink-200 text-gray-800;
+}
+
+::-moz-selection {
+    @apply bg-pink-200 text-gray-800;
+}
+
+/* Background Patterns */
+.bg-pattern-dots {
+    background-image: radial-gradient(#ec4899 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.bg-pattern-grid {
+    background-image: 
+        linear-gradient(rgba(236, 72, 153, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(236, 72, 153, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Glass Morphism Effect */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    @apply rounded-2xl shadow-2xl;
+}
+
+/* Gradient Backgrounds */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #f8d7e6 0%, #e6e6fa 50%, #ffffff 100%);
+}
+
+.bg-gradient-secondary {
+    background: linear-gradient(135deg, #e6e6fa 0%, #d8bfd8 50%, #e6e6fa 100%);
+}
+
+.bg-gradient-accent {
+    background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+}
+
+/* Text Shadows */
+.text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Custom Transitions */
+.transition-slow {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-medium {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-fast {
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom Utilities */
+.backdrop-blur-lg {
+    backdrop-filter: blur(16px);
+}
+
+.filter-drop-shadow {
+    filter: drop-shadow(0 10px 8px rgba(236, 72, 153, 0.04)) 
+            drop-shadow(0 4px 3px rgba(236, 72, 153, 0.1));
+}
+
+/* Print Styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    .print-break {
+        page-break-after: always;
+    }
+}
