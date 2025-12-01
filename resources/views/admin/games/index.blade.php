@@ -3,19 +3,45 @@
 @section('content')
 <div class="py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Header -->
+        <!-- Header dengan Search -->
         <div class="bg-white rounded-2xl shadow-lg p-6 mb-8 border border-pink-100">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
                     <h1 class="text-3xl font-bold text-gray-800 mb-2">🎮 Manage Games</h1>
                     <p class="text-gray-600">Add, edit, or remove games from your store</p>
                 </div>
-                <a href="{{ route('admin.games.create') }}" 
-                   class="btn-primary mt-4 md:mt-0 inline-flex items-center">
-                    ✨ Add New Game
-                </a>
+                <div class="flex flex-col md:flex-row gap-4 w-full md:w-auto">
+                    <!-- Search Form -->
+                    <form action="{{ route('admin.games.search') }}" method="GET" class="flex">
+                        <input type="text" name="search" value="{{ request('search') }}" 
+                               class="px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-full md:w-64"
+                               placeholder="Search games...">
+                        <button type="submit" 
+                                class="bg-blue-600 text-white px-4 py-2 rounded-r-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+                    
+                    <a href="{{ route('admin.games.create') }}" 
+                       class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 inline-flex items-center justify-center">
+                        <i class="fas fa-plus mr-2"></i>Add Game
+                    </a>
+                </div>
             </div>
         </div>
+
+        <!-- Search Results Info -->
+        @if(request('search'))
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+            <p class="text-blue-700">
+                🔍 Showing results for: <span class="font-semibold">"{{ request('search') }}"</span>
+                - Found {{ $games->count() }} games
+                <a href="{{ route('admin.games.index') }}" class="text-blue-600 hover:text-blue-800 ml-4">
+                    <i class="fas fa-times"></i> Clear search
+                </a>
+            </p>
+        </div>
+        @endif
 
         <!-- Success Message -->
         @if(session('success'))
@@ -47,14 +73,20 @@
                         <tr class="table-row hover:bg-pink-50 transition duration-200">
                             <!-- Image -->
                             <td class="py-4 px-6">
-                                <img src="{{ $game->image_url }}" alt="{{ $game->title }}" 
-                                     class="w-16 h-16 object-cover rounded-lg shadow-sm border border-pink-200">
+                                @if($game->image)
+                                    <img src="{{ asset('storage/' . $game->image) }}" alt="{{ $game->title }}" 
+                                         class="w-16 h-16 object-cover rounded-lg shadow-sm border border-pink-200">
+                                @else
+                                    <div class="w-16 h-16 bg-gradient-to-br from-pink-400 to-purple-400 rounded-lg flex items-center justify-center text-white text-lg">
+                                        🎮
+                                    </div>
+                                @endif
                             </td>
                             
                             <!-- Title -->
                             <td class="py-4 px-6">
                                 <div class="font-semibold text-gray-800">{{ $game->title }}</div>
-                                <div class="text-sm text-gray-500 mt-1">v{{ $game->version }}</div>
+                                <div class="text-sm text-gray-500 mt-1">{{ $game->platform }}</div>
                             </td>
                             
                             <!-- Developer -->
@@ -64,15 +96,17 @@
                             
                             <!-- Price -->
                             <td class="py-4 px-6">
-                                <span class="price-tag text-sm">${{ number_format($game->price, 2) }}</span>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm font-semibold">
+                                    ${{ number_format($game->price, 2) }}
+                                </span>
                             </td>
                             
                             <!-- Status -->
                             <td class="py-4 px-6">
                                 @if($game->is_active)
-                                    <span class="status-active">✅ Active</span>
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm font-semibold">✅ Active</span>
                                 @else
-                                    <span class="status-inactive">❌ Inactive</span>
+                                    <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-sm font-semibold">❌ Inactive</span>
                                 @endif
                             </td>
                             
@@ -115,12 +149,22 @@
             <!-- Empty State -->
             <div class="text-center py-16">
                 <div class="text-6xl mb-4">🎮</div>
-                <h3 class="text-2xl font-bold text-gray-700 mb-4">No Games Yet</h3>
+                <h3 class="text-2xl font-bold text-gray-700 mb-4">
+                    @if(request('search'))
+                        No Games Found
+                    @else
+                        No Games Yet
+                    @endif
+                </h3>
                 <p class="text-gray-500 mb-8 max-w-md mx-auto">
-                    You haven't added any games to your store yet. Start by adding your first game!
+                    @if(request('search'))
+                        No games found matching "{{ request('search') }}". Try a different search term.
+                    @else
+                        You haven't added any games to your store yet. Start by adding your first game!
+                    @endif
                 </p>
-                <a href="{{ route('admin.games.create') }}" class="btn-primary inline-flex items-center">
-                    ✨ Add Your First Game
+                <a href="{{ route('admin.games.create') }}" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 inline-flex items-center">
+                    <i class="fas fa-plus mr-2"></i>Add Your First Game
                 </a>
             </div>
             @endif
